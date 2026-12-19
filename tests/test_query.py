@@ -9,7 +9,6 @@ from __future__ import annotations
 import json
 from unittest.mock import MagicMock, patch
 
-
 from src.query import (
     get_statistics,
     get_ticket,
@@ -17,7 +16,6 @@ from src.query import (
     list_tickets,
     search_tickets,
 )
-
 
 # ---------------------------------------------------------------------------
 # get_ticket

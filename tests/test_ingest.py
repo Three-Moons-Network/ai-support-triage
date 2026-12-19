@@ -19,7 +19,6 @@ from src.ingest import (
     parse_webhook_event,
 )
 
-
 # ---------------------------------------------------------------------------
 # parse_ses_event
 # ---------------------------------------------------------------------------
@@ -33,14 +32,14 @@ class TestParseSesEvent:
             "body": "I can't log into my account",
             "messageId": "msg-123",
         }
-        sender, subject, body, msg_id = parse_ses_event(event)
+        sender, subject, body, _msg_id = parse_ses_event(event)
         assert sender == "customer@example.com"
         assert subject == "Cannot login"
         assert body == "I can't log into my account"
 
     def test_missing_sender_defaults(self):
         event = {"subject": "Test", "body": "Content"}
-        sender, subject, body, msg_id = parse_ses_event(event)
+        sender, _subject, _body, _msg_id = parse_ses_event(event)
         assert sender == "unknown@example.com"  # sender defaults when not provided
 
     def test_missing_body_raises(self):
@@ -63,7 +62,7 @@ class TestParseWebhookEvent:
                 "message": "Why was I charged?",
             }
         )
-        sender, subject, message, msg_id = parse_webhook_event(body)
+        sender, subject, _message, _msg_id = parse_webhook_event(body)
         assert sender == "user@example.com"
         assert subject == "Billing question"
 
@@ -75,7 +74,7 @@ class TestParseWebhookEvent:
                 "body": "Feature X is broken",
             }
         )
-        sender, subject, message, msg_id = parse_webhook_event(body)
+        sender, _subject, _message, _msg_id = parse_webhook_event(body)
         assert sender == "customer@example.com"
 
     def test_webhook_missing_email_raises(self):
