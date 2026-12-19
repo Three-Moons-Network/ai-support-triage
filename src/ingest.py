@@ -14,7 +14,7 @@ import logging
 import os
 import time
 from dataclasses import dataclass
-from datetime import datetime
+from datetime import UTC, datetime
 from typing import Any
 from uuid import uuid4
 
@@ -205,7 +205,7 @@ Message:
                 category=None,
                 reasoning=None,
                 keywords=None,
-                error=f"Invalid JSON from Claude: {str(e)}",
+                error=f"Invalid JSON from Claude: {e!s}",
                 latency_ms=latency_ms,
             )
 
@@ -372,7 +372,7 @@ def lambda_handler(event: dict, context: Any) -> dict:
             category=classification.category or "general",
             classification_reasoning=classification.reasoning or "",
             keywords=classification.keywords or [],
-            created_at=datetime.utcnow().isoformat() + "Z",
+            created_at=datetime.now(UTC).isoformat().replace("+00:00", "Z"),
             ingestion_method=ingestion_method,
             routing_status="failed",  # Will update if routing succeeds
             error_message=None if classification.success else classification.error,
